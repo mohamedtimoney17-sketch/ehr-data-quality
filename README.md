@@ -33,4 +33,4 @@ Synthetic FHIR-style data only. The simulation intentionally introduces extra po
 
 [Synthetic • fixed seed 27, generated locally](synthetic.py) • Snapshot prepared December 19, 2026.
 
-Portfolio project by Mohamed Timoney. Developed with AI assistance.
+Portfolio project by Mohamed Timoney.

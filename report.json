@@ -1,0 +1,15 @@
+{
+  "topic": "Health informatics",
+  "title": "EHR data quality audit",
+  "question": "Which site needs a closer look at weight units?",
+  "finding": "Central has 25 non-kg observations out of 160, compared with five at North and three at South. Across all sites 391 of 480 records pass the checks.",
+  "limit": "Synthetic FHIR-style data only. The simulation intentionally introduces extra pound-based records at Central. These are valid measurements that need conversion for a kg-only extract. A missing value may be intentional. This is a reporting check, not a FHIR conformance test.",
+  "source": "Synthetic \u2022 fixed seed 27, generated locally",
+  "url": "synthetic.py",
+  "label": "outcome",
+  "metrics": [
+    "records",
+    "site_pct"
+  ],
+  "group": "site"
+}

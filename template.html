@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clinical analytics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#13333a;font:16px/1.5 system-ui}main{max-width:1040px;margin:auto;padding:4vw}header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #b6ccc8;padding-bottom:14px;color:#166960;font:600 12px monospace;letter-spacing:1px;text-transform:uppercase}h1{font:normal clamp(34px,5vw,58px)/1.08 Georgia;margin:34px 0 10px}h2{font-size:18px;margin:0 0 24px;font-weight:500}article{background:#113941;color:#fff;border-left:6px solid #efb458;padding:23px;font-size:19px}section{background:white;padding:22px;margin:20px 0;border:1px solid #dae6e3}nav{display:flex;gap:15px;flex-wrap:wrap}label{font-size:13px;font-weight:600}select{display:block;margin:5px 0 12px;font:inherit;padding:9px;background:white;color:#164b50;border:1px solid #98b7af;border-radius:4px}.row{display:grid;grid-template-columns:minmax(100px,28%) 1fr 75px;gap:8px;align-items:center;font-size:14px;margin:12px 0}.track{background:#eff3f2;height:15px}.bar{background:#117b74;height:100%}b{text-align:right}table{border-collapse:collapse;font-size:13px;width:100%;white-space:nowrap}td,th{text-align:right;padding:10px;border-bottom:1px solid #dae6e3}td:first-child,th:first-child{text-align:left}th{color:#166960;background:#edf6f3}small,footer{font-size:13px;color:#445d62}a{color:#006b64}summary{cursor:pointer;font-weight:600;margin-bottom:12px}#grid{overflow:auto;max-height:400px}th{position:sticky;top:0} @media(max-width:550px){section{padding:12px}.row{font-size:12px;grid-template-columns:100px 1fr 54px}}
+</style>
+<main><header><span id="topic"></span><span>Mohamed Timoney</span></header><h1 id="title"></h1><h2 id="question"></h2><article id="finding"></article><section><nav><label>Measure<select id="metric"></select></label><label id="filterlabel">Filter<select id="filter"></select></label></nav><div id="bars"></div><small id="note"></small></section><details open><summary>Results table</summary><div id="grid"></div></details><footer><p id="limit"></p><a id="source"></a> · <a href="results.csv">Download CSV</a></footer></main>
+<script>
+const meta=/*META*/, rows=/*ROWS*/, el=id=>document.getElementById(id);
+document.title=meta.title;
+for(const k of ['title','topic','question','finding','source','limit'])el(k).textContent=meta[k];
+el('source').href=meta.url;
+const pretty=k=>k.replaceAll('_',' ').replace('pct','%').replace('logfc','log fold change');
+for(const k of meta.metrics)el('metric').add(new Option(pretty(k),k));
+for(const k of ['All',...new Set(rows.map(r=>r[meta.group]))])el('filter').add(new Option(k,k));
+function fmt(x){return x==null?'—':typeof x!='number'?x:x!==0&&Math.abs(x)<0.001?x.toExponential(2):x.toLocaleString('en-US',{maximumFractionDigits:2})}
+function draw(){
+ const key=el('metric').value, f=el('filter').value;
+ const data=rows.filter(r=>f==='All'||r[meta.group]===f), ranked=data.filter(r=>r[key]!=null).sort((a,b)=>key.endsWith('_rank')?a[key]-b[key]:Math.abs(b[key])-Math.abs(a[key]));
+ const max=Math.max(1,...ranked.map(r=>Math.abs(r[key])));
+ el('bars').replaceChildren();
+ for(const r of ranked.slice(0,12)){
+ let div=document.createElement('div');div.className='row';div.innerHTML='<span></span><div class="track"><div class="bar"></div></div><b></b>';
+ div.firstChild.textContent=r[meta.label]+(['site','basis'].includes(meta.group)?' · '+r[meta.group]:'');
+ div.lastChild.textContent=fmt(r[key])+(key.endsWith('pct')?'%':'');
+ let bar=div.querySelector('.bar');bar.style.width=(100*Math.abs(r[key])/max)+'%';if(r[key]<0||r.basis==='Estimated')bar.style.background='#ba672d';
+ el('bars').append(div)}
+ el('note').textContent=ranked.length?'Showing '+Math.min(12,ranked.length)+' of '+ranked.length+' available values. Bars show magnitude. '+(key.endsWith('_rank')?'Rank 1 is highest. ':'')+'Summary above covers all rows.':'No exact dates in this group. Choose another measure.';
+ let table=document.createElement('table'),head=table.createTHead().insertRow(),body=table.createTBody();
+ for(const k of Object.keys(rows[0])){let th=document.createElement('th');th.textContent=pretty(k);head.append(th)}
+ for(const r of data){let tr=body.insertRow();for(const v of Object.values(r))tr.insertCell().textContent=fmt(v)}
+ el('grid').replaceChildren(table)}
+el('metric').onchange=el('filter').onchange=draw;draw()
+</script></html>

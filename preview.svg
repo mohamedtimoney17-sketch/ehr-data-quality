@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="240" font-family="Arial,sans-serif" fill="#132e49">
+<rect width="100%" height="100%" rx="12" fill="#f2f7fa"/>
+<text x="26" y="37" font-weight="bold" font-size="24">Weight records flagged for unit review</text>
+<text x="26" y="65" font-size="16" fill="#465d71">Synthetic observations  /  160 per site  /  Counts after other exclusions</text>
+<text x="26" y="108" font-size="17">Central</text><rect x="170" y="90" width="540.0" height="24" rx="4" fill="#067971"/><text x="722.0" y="108" font-size="17" font-weight="bold">25</text>
+<text x="26" y="151" font-size="17">North</text><rect x="170" y="133" width="108.0" height="24" rx="4" fill="#067971"/><text x="290.0" y="151" font-size="17" font-weight="bold">5</text>
+<text x="26" y="194" font-size="17">South</text><rect x="170" y="176" width="64.8" height="24" rx="4" fill="#067971"/><text x="246.8" y="194" font-size="17" font-weight="bold">3</text>
+</svg>

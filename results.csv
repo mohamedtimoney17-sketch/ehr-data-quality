@@ -1,0 +1,16 @@
+site,outcome,records,site_pct
+Central,Broken reference,7,4.38
+Central,Missing value,8,5.0
+Central,Ready,117,73.13
+Central,Unexpected unit,25,15.63
+Central,Voided,3,1.88
+North,Broken reference,4,2.5
+North,Missing value,12,7.5
+North,Ready,134,83.75
+North,Unexpected unit,5,3.13
+North,Voided,5,3.13
+South,Broken reference,6,3.75
+South,Missing value,7,4.38
+South,Ready,140,87.5
+South,Unexpected unit,3,1.88
+South,Voided,4,2.5
